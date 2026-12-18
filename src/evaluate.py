@@ -27,7 +27,7 @@ from torch.utils.data import DataLoader
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 from train_lstm import ReviewLSTM, ReviewWordDataset, collate_batch
-from train_transformer import ReviewTransformerDataset, make_collate_fn
+from train_transformer import ReviewTransformerDataset
 from utils import (
     ID2LABEL,
     LABEL2ID,
@@ -77,7 +77,7 @@ def predict_transformer(ckpt_dir: str, df: pd.DataFrame, device: torch.device) -
     model.eval()
 
     ds = ReviewTransformerDataset(df["review_text"].tolist(), df["label_id"].tolist(), tokenizer, meta["max_len"])
-    loader = DataLoader(ds, batch_size=32, shuffle=False, collate_fn=make_collate_fn(tokenizer))
+    loader = DataLoader(ds, batch_size=64, shuffle=False)
     all_probs = []
     for batch in loader:
         batch.pop("labels")
@@ -163,7 +163,7 @@ def plot_loss_curves(histories_dir: str, lstm_prefix: str, tf_prefix: str, seeds
         ax.set_ylabel("Cross-Entropy Loss", fontsize=10)
         lines1, labels1 = ax.get_legend_handles_labels()
         lines2, labels2 = ax2.get_legend_handles_labels()
-        ax.legend(lines1 + lines2, labels1 + labels2, fontsize=8, loc="upper right", frameon=True)
+        ax.legend(lines1 + lines2, labels1 + labels2, fontsize=7.8, loc="lower left", frameon=True, framealpha=0.92)
 
     fig.tight_layout()
     os.makedirs(Path(out_path).parent, exist_ok=True)
@@ -218,17 +218,27 @@ def plot_per_language(per_lang_summary: dict, out_path: str) -> None:
     b1 = ax.bar(x - width / 2, lstm_means, width, yerr=lstm_stds, capsize=4, label="LSTM (from scratch)", color="#7f9bb8")
     b2 = ax.bar(x + width / 2, tf_means, width, yerr=tf_stds, capsize=4, label="Fine-tuned Transformer", color="#1f6feb")
 
-    for bars in (b1, b2):
-        for bar in bars:
+    for bars, stds in ((b1, lstm_stds), (b2, tf_stds)):
+        for bar, std in zip(bars, stds):
             h = bar.get_height()
-            ax.annotate(f"{h:.2f}", (bar.get_x() + bar.get_width() / 2, h + 0.025), ha="center", va="bottom", fontsize=9)
+            ax.annotate(
+                f"{h:.2f}",
+                (bar.get_x() + bar.get_width() / 2, h + std + 0.02),
+                ha="center",
+                va="bottom",
+                fontsize=9,
+                fontweight="bold",
+            )
 
     ax.set_xticks(x)
-    ax.set_xticklabels([f"{l.capitalize()}\n(n={c})" for l, c in zip(langs, counts)], fontsize=10)
+    ax.set_xticklabels(
+        [f"{l.capitalize()}\n(n={c}{', 4 cls' if l == 'mixed' else ''})" for l, c in zip(langs, counts)],
+        fontsize=10,
+    )
     ax.set_ylabel("Test Macro-F1 (3-seed mean ± std)", fontsize=10)
-    ax.set_ylim(0.0, 1.05)
+    ax.set_ylim(0.0, 1.08)
     ax.set_title("Per-Language Test Macro-F1 on Kaspi Reviews", fontsize=11, fontweight="bold")
-    ax.legend(frameon=True, fontsize=9)
+    ax.legend(frameon=True, fontsize=9, loc="upper right")
     ax.grid(axis="y", alpha=0.35)
     fig.tight_layout()
     os.makedirs(Path(out_path).parent, exist_ok=True)
@@ -267,9 +277,9 @@ def recompute_from_predictions(
         m = compute_metrics(y_true, y_pred, merged["language"].values)
         all_results[run_id] = m
 
-        kz_f1 = m["per_language"]["kazakh"]["macro_f1"]
-        ru_f1 = m["per_language"]["russian"]["macro_f1"]
-        mx_f1 = m["per_language"]["mixed"]["macro_f1"]
+        kz_f1 = m["per_language"]["kazakh"]["macro_f1_present"]
+        ru_f1 = m["per_language"]["russian"]["macro_f1_present"]
+        mx_f1 = m["per_language"]["mixed"]["macro_f1_present"]
         print(f"{run_id:32s} | {m['macro_f1']:8.4f} | {m['accuracy']:8.4f} | {kz_f1:7.4f} | {ru_f1:7.4f} | {mx_f1:7.4f}")
 
     summary = {"per_run": all_results, "groups": {}}
@@ -291,7 +301,7 @@ def recompute_from_predictions(
 
         lang_stats = {}
         for lang in LANGS:
-            lf1s = [all_results[r]["per_language"][lang]["macro_f1"] for r in run_ids]
+            lf1s = [all_results[r]["per_language"][lang]["macro_f1_present"] for r in run_ids]
             laccs = [all_results[r]["per_language"][lang]["accuracy"] for r in run_ids]
             cnt = all_results[run_ids[0]]["per_language"][lang]["count"]
             lang_stats[lang] = {
@@ -307,8 +317,15 @@ def recompute_from_predictions(
             )
         per_lang_summary[group_key] = lang_stats
 
-        # Pick median/best seed by val macro-F1 from history if available, else seed 42
-        best_r = max(run_ids, key=lambda r: all_results[r]["macro_f1"])
+        # Select representative seed strictly by highest validation macro-F1 from saved histories
+        def _val_f1(rid):
+            hp = os.path.join(histories_dir, f"{rid}.json")
+            if os.path.exists(hp):
+                with open(hp, "r", encoding="utf-8") as fh:
+                    return float(json.load(fh).get("best_val_macro_f1", 0.0))
+            return 0.0
+
+        best_val_r = max(run_ids, key=_val_f1)
         summary["groups"][group_key] = {
             "prefix": prefix,
             "run_ids": run_ids,
@@ -317,7 +334,7 @@ def recompute_from_predictions(
             "accuracy_mean": mean_acc,
             "accuracy_std": std_acc,
             "per_language": lang_stats,
-            "best_test_run_id": best_r,
+            "best_val_run_id": best_val_r,
         }
 
     save_json(summary, "results/summary_metrics.json")
@@ -325,21 +342,20 @@ def recompute_from_predictions(
     # Figures
     plot_loss_curves(histories_dir, lstm_prefix, tf_prefix, seeds, "results/figures/loss_curves.png")
     if "lstm" in summary["groups"] and "transformer" in summary["groups"]:
-        # Use seed 42 (canonical first seed) or mean-closest seed for confusion matrix
-        lstm_r = f"{lstm_prefix}_s{seeds[0]}"
-        tf_r = f"{tf_prefix}_s{seeds[0]}"
+        lstm_r = summary["groups"]["lstm"]["best_val_run_id"]
+        tf_r = summary["groups"]["transformer"]["best_val_run_id"]
         cm_lstm = np.array(all_results[lstm_r]["confusion_matrix"])
         cm_tf = np.array(all_results[tf_r]["confusion_matrix"])
         plot_confusion_matrices(
             cm_lstm,
             cm_tf,
-            f"LSTM Baseline (seed {seeds[0]}, F1={all_results[lstm_r]['macro_f1']:.3f})",
-            f"Fine-tuned Transformer (seed {seeds[0]}, F1={all_results[tf_r]['macro_f1']:.3f})",
+            f"Best-Val LSTM ({lstm_r.split('_')[-1]}, Test F1={all_results[lstm_r]['macro_f1']:.3f})",
+            f"Best-Val Transformer ({tf_r.split('_')[-1]}, Test F1={all_results[tf_r]['macro_f1']:.3f})",
             "results/figures/confusion_matrix.png",
         )
         plot_per_language(per_lang_summary, "results/figures/per_language_f1.png")
 
-        # Export all errors of canonical Transformer run for manual error analysis
+        # Export all errors of best-val Transformer run for manual error analysis
         pdf = pd.read_csv(os.path.join(preds_dir, f"{tf_r}_test_preds.csv"))
         merged = test_df.merge(pdf.drop(columns=["language", "true_label"]), on="id", how="inner")
         prob_cols = [f"prob_{l}" for l in LABELS]

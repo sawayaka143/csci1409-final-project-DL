@@ -38,9 +38,10 @@ class ReviewTransformerDataset(Dataset):
             texts,
             truncation=True,
             max_length=max_len,
-            padding=False,
+            padding="max_length",
+            return_tensors="pt",
         )
-        self.labels = labels
+        self.labels = torch.tensor(labels, dtype=torch.long)
 
     def __len__(self) -> int:
         return len(self.labels)
@@ -49,16 +50,6 @@ class ReviewTransformerDataset(Dataset):
         item = {k: v[idx] for k, v in self.encodings.items()}
         item["labels"] = self.labels[idx]
         return item
-
-
-def make_collate_fn(tokenizer):
-    def collate(batch):
-        labels = torch.tensor([x.pop("labels") for x in batch], dtype=torch.long)
-        padded = tokenizer.pad(batch, padding=True, return_tensors="pt")
-        padded["labels"] = labels
-        return padded
-
-    return collate
 
 
 @torch.no_grad()
@@ -101,11 +92,10 @@ def train_one_seed(args, seed: int, train_df, val_df, tokenizer, device: torch.d
     train_ds = ReviewTransformerDataset(train_df["review_text"].tolist(), train_df["label_id"].tolist(), tokenizer, args.max_len)
     val_ds = ReviewTransformerDataset(val_df["review_text"].tolist(), val_df["label_id"].tolist(), tokenizer, args.max_len)
 
-    collate_fn = make_collate_fn(tokenizer)
     g = torch.Generator()
     g.manual_seed(seed)
-    train_loader = DataLoader(train_ds, batch_size=args.batch_size, shuffle=True, collate_fn=collate_fn, generator=g)
-    val_loader = DataLoader(val_ds, batch_size=32, shuffle=False, collate_fn=collate_fn)
+    train_loader = DataLoader(train_ds, batch_size=args.batch_size, shuffle=True, generator=g)
+    val_loader = DataLoader(val_ds, batch_size=64, shuffle=False)
 
     model = AutoModelForSequenceClassification.from_pretrained(
         args.model_name,
@@ -151,7 +141,7 @@ def train_one_seed(args, seed: int, train_df, val_df, tokenizer, device: torch.d
             labels = batch.pop("labels").to(device)
             inputs = {k: v.to(device) for k, v in batch.items()}
 
-            optimizer.zero_grad()
+            optimizer.zero_grad(set_to_none=True)
             outputs = model(**inputs)
             loss = criterion(outputs.logits, labels)
             loss.backward()
@@ -175,7 +165,8 @@ def train_one_seed(args, seed: int, train_df, val_df, tokenizer, device: torch.d
 
         print(
             f"Epoch {epoch:02d}/{args.epochs} | train_loss={train_loss:.4f} "
-            f"| val_loss={val_loss:.4f} | val_macro_f1={val_f1:.4f} | val_acc={val_acc:.4f}"
+            f"| val_loss={val_loss:.4f} | val_macro_f1={val_f1:.4f} | val_acc={val_acc:.4f}",
+            flush=True,
         )
 
         if val_f1 > best_f1:

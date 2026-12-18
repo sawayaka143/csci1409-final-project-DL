@@ -1,0 +1,36 @@
+{
+  "run_id": "xlmr_high_lr_s42",
+  "model_type": "transformer",
+  "model_name": "xlm-roberta-base",
+  "seed": 42,
+  "freeze_backbone": false,
+  "best_epoch": 2,
+  "best_val_macro_f1": 0.10944309927360776,
+  "best_val_acc": 0.37666666666666665,
+  "history": {
+    "train_loss": [
+      1.60507,
+      1.58677,
+      1.56541,
+      1.55412
+    ],
+    "val_loss": [
+      1.59454,
+      1.6332,
+      1.58348,
+      1.58396
+    ],
+    "val_macro_f1": [
+      0.09309,
+      0.10944,
+      0.10944,
+      0.10944
+    ],
+    "val_acc": [
+      0.30333,
+      0.37667,
+      0.37667,
+      0.37667
+    ]
+  }
+}

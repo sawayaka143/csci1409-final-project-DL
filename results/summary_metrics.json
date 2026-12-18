@@ -1,0 +1,758 @@
+{
+  "per_run": {
+    "lstm_bilstm_s123": {
+      "accuracy": 0.6618705035971223,
+      "macro_f1": 0.5834278610575898,
+      "per_class_f1": {
+        "positive": 0.8076923076923077,
+        "delivery_problem": 0.5517241379310345,
+        "quality_defect": 0.6213592233009708,
+        "wrong_or_missing_item": 0.3,
+        "price_or_service": 0.6363636363636364
+      },
+      "confusion_matrix": [
+        [
+          42,
+          3,
+          13,
+          2,
+          0
+        ],
+        [
+          0,
+          8,
+          8,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          32,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          9,
+          3,
+          0
+        ],
+        [
+          1,
+          0,
+          7,
+          0,
+          7
+        ]
+      ],
+      "per_language": {
+        "kazakh": {
+          "count": 59,
+          "accuracy": 0.6440677966101694,
+          "macro_f1": 0.5535320333465206,
+          "macro_f1_present": 0.5535320333465206
+        },
+        "russian": {
+          "count": 54,
+          "accuracy": 0.6666666666666666,
+          "macro_f1": 0.583798156943937,
+          "macro_f1_present": 0.583798156943937
+        },
+        "mixed": {
+          "count": 26,
+          "accuracy": 0.6923076923076923,
+          "macro_f1": 0.3838095238095238,
+          "macro_f1_present": 0.4797619047619048
+        }
+      }
+    },
+    "lstm_bilstm_s42": {
+      "accuracy": 0.6330935251798561,
+      "macro_f1": 0.513173789045327,
+      "per_class_f1": {
+        "positive": 0.8,
+        "delivery_problem": 0.41379310344827586,
+        "quality_defect": 0.631578947368421,
+        "wrong_or_missing_item": 0.2857142857142857,
+        "price_or_service": 0.43478260869565216
+      },
+      "confusion_matrix": [
+        [
+          44,
+          4,
+          9,
+          1,
+          2
+        ],
+        [
+          0,
+          6,
+          8,
+          2,
+          0
+        ],
+        [
+          3,
+          1,
+          30,
+          0,
+          0
+        ],
+        [
+          3,
+          1,
+          6,
+          3,
+          1
+        ],
+        [
+          0,
+          1,
+          8,
+          1,
+          5
+        ]
+      ],
+      "per_language": {
+        "kazakh": {
+          "count": 59,
+          "accuracy": 0.6101694915254238,
+          "macro_f1": 0.4298412698412698,
+          "macro_f1_present": 0.4298412698412698
+        },
+        "russian": {
+          "count": 54,
+          "accuracy": 0.6481481481481481,
+          "macro_f1": 0.560422077922078,
+          "macro_f1_present": 0.560422077922078
+        },
+        "mixed": {
+          "count": 26,
+          "accuracy": 0.6538461538461539,
+          "macro_f1": 0.3071428571428571,
+          "macro_f1_present": 0.3839285714285714
+        }
+      }
+    },
+    "lstm_bilstm_s456": {
+      "accuracy": 0.60431654676259,
+      "macro_f1": 0.5256229773462783,
+      "per_class_f1": {
+        "positive": 0.7572815533980582,
+        "delivery_problem": 0.42857142857142855,
+        "quality_defect": 0.6041666666666666,
+        "wrong_or_missing_item": 0.26666666666666666,
+        "price_or_service": 0.5714285714285714
+      },
+      "confusion_matrix": [
+        [
+          39,
+          3,
+          15,
+          3,
+          0
+        ],
+        [
+          1,
+          6,
+          4,
+          5,
+          0
+        ],
+        [
+          1,
+          1,
+          29,
+          3,
+          0
+        ],
+        [
+          2,
+          1,
+          7,
+          4,
+          0
+        ],
+        [
+          0,
+          1,
+          7,
+          1,
+          6
+        ]
+      ],
+      "per_language": {
+        "kazakh": {
+          "count": 59,
+          "accuracy": 0.576271186440678,
+          "macro_f1": 0.45268779529649095,
+          "macro_f1_present": 0.45268779529649095
+        },
+        "russian": {
+          "count": 54,
+          "accuracy": 0.6111111111111112,
+          "macro_f1": 0.5463492063492064,
+          "macro_f1_present": 0.5463492063492064
+        },
+        "mixed": {
+          "count": 26,
+          "accuracy": 0.6538461538461539,
+          "macro_f1": 0.44432234432234424,
+          "macro_f1_present": 0.5554029304029303
+        }
+      }
+    },
+    "lstm_unweighted_s42": {
+      "accuracy": 0.6618705035971223,
+      "macro_f1": 0.5770889020889021,
+      "per_class_f1": {
+        "positive": 0.8108108108108109,
+        "delivery_problem": 0.46153846153846156,
+        "quality_defect": 0.625,
+        "wrong_or_missing_item": 0.4166666666666667,
+        "price_or_service": 0.5714285714285714
+      },
+      "confusion_matrix": [
+        [
+          45,
+          3,
+          10,
+          2,
+          0
+        ],
+        [
+          0,
+          6,
+          8,
+          2,
+          0
+        ],
+        [
+          3,
+          0,
+          30,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          6,
+          5,
+          0
+        ],
+        [
+          1,
+          0,
+          8,
+          0,
+          6
+        ]
+      ],
+      "per_language": {
+        "kazakh": {
+          "count": 59,
+          "accuracy": 0.6949152542372882,
+          "macro_f1": 0.5662745098039216,
+          "macro_f1_present": 0.5662745098039216
+        },
+        "russian": {
+          "count": 54,
+          "accuracy": 0.6296296296296297,
+          "macro_f1": 0.5117021884463744,
+          "macro_f1_present": 0.5117021884463744
+        },
+        "mixed": {
+          "count": 26,
+          "accuracy": 0.6538461538461539,
+          "macro_f1": 0.451843137254902,
+          "macro_f1_present": 0.5648039215686275
+        }
+      }
+    },
+    "mdistilbert_ft_s42": {
+      "accuracy": 0.6330935251798561,
+      "macro_f1": 0.5586324786324786,
+      "per_class_f1": {
+        "positive": 0.7777777777777778,
+        "delivery_problem": 0.4,
+        "quality_defect": 0.6153846153846154,
+        "wrong_or_missing_item": 0.42857142857142855,
+        "price_or_service": 0.5714285714285714
+      },
+      "confusion_matrix": [
+        [
+          42,
+          3,
+          11,
+          4,
+          0
+        ],
+        [
+          1,
+          6,
+          6,
+          3,
+          0
+        ],
+        [
+          4,
+          1,
+          28,
+          1,
+          0
+        ],
+        [
+          1,
+          2,
+          5,
+          6,
+          0
+        ],
+        [
+          0,
+          2,
+          7,
+          0,
+          6
+        ]
+      ],
+      "per_language": {
+        "kazakh": {
+          "count": 59,
+          "accuracy": 0.5423728813559322,
+          "macro_f1": 0.44560386473429947,
+          "macro_f1_present": 0.44560386473429947
+        },
+        "russian": {
+          "count": 54,
+          "accuracy": 0.7222222222222222,
+          "macro_f1": 0.6609003831417625,
+          "macro_f1_present": 0.6609003831417625
+        },
+        "mixed": {
+          "count": 26,
+          "accuracy": 0.6538461538461539,
+          "macro_f1": 0.41684981684981687,
+          "macro_f1_present": 0.5210622710622711
+        }
+      }
+    },
+    "xlmr_frozen_s42": {
+      "accuracy": 0.6834532374100719,
+      "macro_f1": 0.48445604079555754,
+      "per_class_f1": {
+        "positive": 0.8524590163934426,
+        "delivery_problem": 0.21052631578947367,
+        "quality_defect": 0.6875,
+        "wrong_or_missing_item": 0.13333333333333333,
+        "price_or_service": 0.5384615384615384
+      },
+      "confusion_matrix": [
+        [
+          52,
+          0,
+          8,
+          0,
+          0
+        ],
+        [
+          6,
+          2,
+          7,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          33,
+          0,
+          1
+        ],
+        [
+          3,
+          1,
+          7,
+          1,
+          2
+        ],
+        [
+          1,
+          0,
+          7,
+          0,
+          7
+        ]
+      ],
+      "per_language": {
+        "kazakh": {
+          "count": 59,
+          "accuracy": 0.6101694915254238,
+          "macro_f1": 0.4203159803159803,
+          "macro_f1_present": 0.4203159803159803
+        },
+        "russian": {
+          "count": 54,
+          "accuracy": 0.7222222222222222,
+          "macro_f1": 0.5436630036630036,
+          "macro_f1_present": 0.5436630036630036
+        },
+        "mixed": {
+          "count": 26,
+          "accuracy": 0.7692307692307693,
+          "macro_f1": 0.3655172413793103,
+          "macro_f1_present": 0.4568965517241379
+        }
+      }
+    },
+    "xlmr_ft_s123": {
+      "accuracy": 0.841726618705036,
+      "macro_f1": 0.8166132448973491,
+      "per_class_f1": {
+        "positive": 0.9107142857142857,
+        "delivery_problem": 0.8387096774193549,
+        "quality_defect": 0.7951807228915663,
+        "wrong_or_missing_item": 0.6923076923076923,
+        "price_or_service": 0.8461538461538461
+      },
+      "confusion_matrix": [
+        [
+          51,
+          1,
+          5,
+          3,
+          0
+        ],
+        [
+          0,
+          13,
+          3,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          33,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          4,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          11
+        ]
+      ],
+      "per_language": {
+        "kazakh": {
+          "count": 59,
+          "accuracy": 0.8305084745762712,
+          "macro_f1": 0.82311939268461,
+          "macro_f1_present": 0.82311939268461
+        },
+        "russian": {
+          "count": 54,
+          "accuracy": 0.9074074074074074,
+          "macro_f1": 0.8644444444444443,
+          "macro_f1_present": 0.8644444444444443
+        },
+        "mixed": {
+          "count": 26,
+          "accuracy": 0.7307692307692307,
+          "macro_f1": 0.5120879120879122,
+          "macro_f1_present": 0.6401098901098902
+        }
+      }
+    },
+    "xlmr_ft_s42": {
+      "accuracy": 0.8345323741007195,
+      "macro_f1": 0.7822772861356933,
+      "per_class_f1": {
+        "positive": 0.9380530973451328,
+        "delivery_problem": 0.7333333333333333,
+        "quality_defect": 0.8,
+        "wrong_or_missing_item": 0.64,
+        "price_or_service": 0.8
+      },
+      "confusion_matrix": [
+        [
+          53,
+          1,
+          4,
+          2,
+          0
+        ],
+        [
+          0,
+          11,
+          4,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          34,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          5,
+          8,
+          0
+        ],
+        [
+          0,
+          1,
+          4,
+          0,
+          10
+        ]
+      ],
+      "per_language": {
+        "kazakh": {
+          "count": 59,
+          "accuracy": 0.847457627118644,
+          "macro_f1": 0.8318678209170569,
+          "macro_f1_present": 0.8318678209170569
+        },
+        "russian": {
+          "count": 54,
+          "accuracy": 0.8703703703703703,
+          "macro_f1": 0.7905128205128206,
+          "macro_f1_present": 0.7905128205128206
+        },
+        "mixed": {
+          "count": 26,
+          "accuracy": 0.7307692307692307,
+          "macro_f1": 0.42527472527472526,
+          "macro_f1_present": 0.5315934065934066
+        }
+      }
+    },
+    "xlmr_ft_s456": {
+      "accuracy": 0.8345323741007195,
+      "macro_f1": 0.8050537013264869,
+      "per_class_f1": {
+        "positive": 0.9122807017543859,
+        "delivery_problem": 0.8125,
+        "quality_defect": 0.7804878048780488,
+        "wrong_or_missing_item": 0.72,
+        "price_or_service": 0.8
+      },
+      "confusion_matrix": [
+        [
+          52,
+          1,
+          5,
+          2,
+          0
+        ],
+        [
+          0,
+          13,
+          3,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          32,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          4,
+          9,
+          0
+        ],
+        [
+          0,
+          1,
+          4,
+          0,
+          10
+        ]
+      ],
+      "per_language": {
+        "kazakh": {
+          "count": 59,
+          "accuracy": 0.8305084745762712,
+          "macro_f1": 0.8224191821616234,
+          "macro_f1_present": 0.8224191821616234
+        },
+        "russian": {
+          "count": 54,
+          "accuracy": 0.8888888888888888,
+          "macro_f1": 0.850670859538784,
+          "macro_f1_present": 0.850670859538784
+        },
+        "mixed": {
+          "count": 26,
+          "accuracy": 0.7307692307692307,
+          "macro_f1": 0.5120879120879122,
+          "macro_f1_present": 0.6401098901098902
+        }
+      }
+    },
+    "xlmr_high_lr_s42": {
+      "accuracy": 0.2446043165467626,
+      "macro_f1": 0.07861271676300578,
+      "per_class_f1": {
+        "positive": 0.0,
+        "delivery_problem": 0.0,
+        "quality_defect": 0.3930635838150289,
+        "wrong_or_missing_item": 0.0,
+        "price_or_service": 0.0
+      },
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          60,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          34,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          14,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          15,
+          0,
+          0
+        ]
+      ],
+      "per_language": {
+        "kazakh": {
+          "count": 59,
+          "accuracy": 0.2033898305084746,
+          "macro_f1": 0.0676056338028169,
+          "macro_f1_present": 0.0676056338028169
+        },
+        "russian": {
+          "count": 54,
+          "accuracy": 0.18518518518518517,
+          "macro_f1": 0.0625,
+          "macro_f1_present": 0.0625
+        },
+        "mixed": {
+          "count": 26,
+          "accuracy": 0.46153846153846156,
+          "macro_f1": 0.12631578947368421,
+          "macro_f1_present": 0.15789473684210525
+        }
+      }
+    }
+  },
+  "groups": {
+    "lstm": {
+      "prefix": "lstm_bilstm",
+      "run_ids": [
+        "lstm_bilstm_s42",
+        "lstm_bilstm_s123",
+        "lstm_bilstm_s456"
+      ],
+      "macro_f1_mean": 0.5407415424830649,
+      "macro_f1_std": 0.037487823588766817,
+      "accuracy_mean": 0.6330935251798561,
+      "accuracy_std": 0.028776978417266175,
+      "per_language": {
+        "kazakh": {
+          "count": 59,
+          "mean_f1": 0.4786870328280937,
+          "std_f1": 0.06581657472321464,
+          "mean_acc": 0.6101694915254238,
+          "std_acc": 0.03389830508474573
+        },
+        "russian": {
+          "count": 54,
+          "mean_f1": 0.5635231470717404,
+          "std_f1": 0.018916089647833804,
+          "mean_acc": 0.6419753086419754,
+          "std_acc": 0.02828750428985082
+        },
+        "mixed": {
+          "count": 26,
+          "mean_f1": 0.47303113553113557,
+          "std_f1": 0.08593509985591004,
+          "mean_acc": 0.6666666666666666,
+          "std_acc": 0.02220577958421636
+        }
+      },
+      "best_val_run_id": "lstm_bilstm_s123"
+    },
+    "transformer": {
+      "prefix": "xlmr_ft",
+      "run_ids": [
+        "xlmr_ft_s42",
+        "xlmr_ft_s123",
+        "xlmr_ft_s456"
+      ],
+      "macro_f1_mean": 0.801314744119843,
+      "macro_f1_std": 0.017470671617467032,
+      "accuracy_mean": 0.8369304556354916,
+      "accuracy_std": 0.0041535990589181455,
+      "per_language": {
+        "kazakh": {
+          "count": 59,
+          "mean_f1": 0.8258021319210966,
+          "std_f1": 0.005264694762368417,
+          "mean_acc": 0.8361581920903954,
+          "std_acc": 0.009785597782874987
+        },
+        "russian": {
+          "count": 54,
+          "mean_f1": 0.8352093748320163,
+          "std_f1": 0.03931621022294709,
+          "mean_acc": 0.8888888888888888,
+          "std_acc": 0.018518518518518545
+        },
+        "mixed": {
+          "count": 26,
+          "mean_f1": 0.603937728937729,
+          "std_f1": 0.06265202096975338,
+          "mean_acc": 0.7307692307692307,
+          "std_acc": 0.0
+        }
+      },
+      "best_val_run_id": "xlmr_ft_s123"
+    }
+  }
+}
