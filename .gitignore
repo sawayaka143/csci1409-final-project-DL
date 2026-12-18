@@ -228,6 +228,12 @@ checkpoints/
 *.pth
 *.bin
 *.safetensors
+*.tar.gz
 data/chunks/
-data/labeled_chunks/.DS_Store
+data/labeled_chunks/
+data/inspection/
+data/unlabeled_pool.csv
+data/labeled_pool.csv
+data/topup_pool.csv
+data/topup2_pool.csv
 .DS_Store
