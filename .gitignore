@@ -230,3 +230,4 @@ checkpoints/
 *.safetensors
 data/chunks/
 data/labeled_chunks/.DS_Store
+.DS_Store
