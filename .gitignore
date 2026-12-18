@@ -42,7 +42,6 @@ htmlcov/
 .nox/
 .coverage
 .coverage.*
-.cache
 nosetests.xml
 coverage.xml
 *.cover
@@ -51,6 +50,7 @@ coverage.xml
 .hypothesis/
 .pytest_cache/
 cover/
+.cache
 
 # Translations
 *.mo
@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+/raw_data/
+checkpoints/
+*.pt
+*.pth
+*.bin
+*.safetensors
+data/chunks/
+data/labeled_chunks/
